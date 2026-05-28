@@ -12,19 +12,11 @@ dist
 dist-ssr
 dev-dist
 dev-dist-ssr
+dev-dist.bak-*
+dist.legacy-bak-*
 *.local
 .pnpm-store
 .pnpm
-
-# pods-manager atomic build operations (rename/restore leftovers).
-# AppManager creates these during build (set-aside previous output before
-# running pnpm build, restore on failure). Success path cleans them up;
-# failure paths may leave orphans. Always ignore them in version control +
-# in the sandbox memGit hydration (see ProjectSandbox.hydrate).
-*.bak-*
-*.legacy-bak-*
-*.failed-*
-*.tmp
 
 # Editor directories and files
 .vscode/*
@@ -47,3 +39,9 @@ screenshot.png
 
 # Linux kernel core dumps (e.g. when oxfmt or pnpm crash)
 core.[0-9]*
+
+# Generated output, caches, and crash artifacts (Skip-managed)
+*.bak-*
+*.legacy-bak-*
+*.failed-*
+*.tmp
