@@ -58,6 +58,7 @@ export default function useChecklistStore() {
             status: updated.status,
             responsavel: updated.responsavel,
             anotacao: updated.anotacao,
+            user_id: pb.authStore.record?.id,
           }
 
           const res = await pb.send('/backend/v1/checklist-state', {

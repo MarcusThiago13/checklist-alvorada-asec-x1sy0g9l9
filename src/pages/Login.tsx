@@ -39,10 +39,10 @@ export default function Login() {
       <Card className="w-full max-w-md shadow-xl border-t-4 border-t-primary">
         <CardHeader className="text-center space-y-2">
           <div className="text-[11px] tracking-[1.6px] uppercase opacity-85 font-semibold text-primary">
-            MTH Compliance
+            Checklist
           </div>
-          <CardTitle className="text-2xl font-bold">Painel de Controle da OSC</CardTitle>
-          <CardDescription>Acesso restrito. Edital nº 189/2026 Alvorada/RS</CardDescription>
+          <CardTitle className="text-2xl font-bold">Checklist Alvorada ASEC</CardTitle>
+          <CardDescription>Acesso restrito. Alvorada ASEC</CardDescription>
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">

@@ -1,6 +1,7 @@
 import React, { useEffect, useState, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useAuth } from '@/hooks/use-auth'
+import { useRealtime } from '@/hooks/use-realtime'
 import useChecklistStore from '@/stores/useChecklistStore'
 import { categorias, cronograma, TARGET_DATE, HOJE } from '@/lib/checklist-data'
 import { cn } from '@/lib/utils'
@@ -48,7 +49,11 @@ export default function Index() {
     const handleScroll = () => setShowFab(window.scrollY > 400)
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
+  }, [loadItems])
+
+  useRealtime('checklist_state', () => {
+    loadItems()
+  })
 
   useEffect(() => {
     const updateTime = () => {
@@ -160,9 +165,9 @@ export default function Index() {
       <div className="app-header">
         <div className="flex justify-between items-start gap-4">
           <div>
-            <div className="app-brand">Painel de Compliance</div>
-            <div className="app-title">Painel de Controle da OSC</div>
-            <div className="app-subtitle">Chamamento Público · Apoio à Educação Inclusiva</div>
+            <div className="app-brand">Checklist</div>
+            <div className="app-title">Checklist Alvorada ASEC</div>
+            <div className="app-subtitle">Acesso restrito · ASEC</div>
           </div>
           <button
             className="app-btn secondary"
@@ -509,8 +514,7 @@ export default function Index() {
       </div>
 
       <div className="app-footer-note">
-        Painel produzido pela MTH Compliance · Conteúdo aderente ao texto do Edital nº 189/2026 ·
-        Uso restrito da OSC Hello Kids — link e dados não compartilhados com terceiros.
+        Checklist Alvorada ASEC · Uso restrito — link e dados não compartilhados com terceiros.
       </div>
 
       <button
